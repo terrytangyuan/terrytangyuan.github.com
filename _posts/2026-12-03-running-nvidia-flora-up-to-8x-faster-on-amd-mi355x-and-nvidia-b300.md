@@ -53,15 +53,7 @@ We kept the setup identical across baselines and optimized runs on each GPU:
 * **Metrics:** time to first token (TTFT at batch size 1), decode time per output token (TPOT at batch size 1), and full three-model pipeline throughput in episodes per minute at single-GPU peak load (batch 32 to 64)
 * **Quality:** RoboRewardBench and WGO-Bench, evaluated directly against BF16 on both GPUs
 
-| Model / Pipeline Metric (1 GPU, `TP=1`) | MI355X Default vLLM | MI355X TensorScale | MI355X Speedup | B300 Default vLLM | B300 TensorScale | B300 Speedup |
-|---|--:|--:|--:|--:|--:|--:|
-| **Flora-TempSeg (9B)** — TTFT (`B=1`) | 42.4 ms | **24.7 ms** | **1.7x** | 30.2 ms | **22.2 ms** | **1.4x** |
-| **Flora-TempSeg (9B)** — Decode TPOT (`B=1`) | 6.58 ms (152 tok/s) | **0.92 ms (1,087 tok/s)** | **7.2x** | 3.59 ms (279 tok/s) | **1.00 ms (1,004 tok/s)** | **3.6x** |
-| **Flora-Captioner (27B)** — TTFT (`B=1`) | 69.2 ms | **38.6 ms** | **1.8x** | 43.9 ms | **30.0 ms** | **1.5x** |
-| **Flora-Captioner (27B)** — Decode TPOT (`B=1`) | 14.65 ms (68 tok/s) | **2.35 ms (427 tok/s)** | **6.2x** | 9.81 ms (102 tok/s) | **1.98 ms (505 tok/s)** | **5.0x** |
-| **Flora-Rewarder (27B)** — TTFT (`B=1`) | 75.8 ms | **43.8 ms** | **1.7x** | 54.4 ms | **33.3 ms** | **1.6x** |
-| **Flora-Rewarder (27B)** — Decode TPOT (`B=1`) | 15.51 ms (64 tok/s) | **1.93 ms (518 tok/s)** | **8.0x** | 10.09 ms (99 tok/s) | **1.67 ms (599 tok/s)** | **6.1x** |
-| **Full 3-Model Pipeline** — Peak Throughput (`B=32–64`) | ~115 ep/min (~6,900/hr) | **457.8 ep/min (~27,500/hr)** | **4.0x** | ~86 ep/min (~5,160/hr) | **359.9 ep/min (~21,600/hr)** | **4.2x** |
+<div class="table-scroll" markdown="0"><table class="data-table"><thead><tr><th>Model / Pipeline Metric (1 GPU, <code>TP=1</code>)</th><th class="right">MI355X Default vLLM</th><th class="right">MI355X TensorScale</th><th class="right">MI355X Speedup</th><th class="right split">B300 Default vLLM</th><th class="right">B300 TensorScale</th><th class="right">B300 Speedup</th></tr></thead><tbody><tr><td><strong>Flora-TempSeg (9B)</strong> — TTFT (<code>B=1</code>)</td><td class="num ref">42.4 ms</td><td class="num ts"><strong>24.7 ms</strong></td><td class="num"><strong>1.7x</strong></td><td class="num ref split">30.2 ms</td><td class="num ts"><strong>22.2 ms</strong></td><td class="num"><strong>1.4x</strong></td></tr><tr><td><strong>Flora-TempSeg (9B)</strong> — Decode TPOT (<code>B=1</code>)</td><td class="num ref"><span>6.58 ms <span class="sub">(152 tok/s)</span></span></td><td class="num ts"><strong>0.92 ms <span class="sub">(1,087 tok/s)</span></strong></td><td class="num"><strong>7.2x</strong></td><td class="num ref split"><span>3.59 ms <span class="sub">(279 tok/s)</span></span></td><td class="num ts"><strong>1.00 ms <span class="sub">(1,004 tok/s)</span></strong></td><td class="num"><strong>3.6x</strong></td></tr><tr><td><strong>Flora-Captioner (27B)</strong> — TTFT (<code>B=1</code>)</td><td class="num ref">69.2 ms</td><td class="num ts"><strong>38.6 ms</strong></td><td class="num"><strong>1.8x</strong></td><td class="num ref split">43.9 ms</td><td class="num ts"><strong>30.0 ms</strong></td><td class="num"><strong>1.5x</strong></td></tr><tr><td><strong>Flora-Captioner (27B)</strong> — Decode TPOT (<code>B=1</code>)</td><td class="num ref"><span>14.65 ms <span class="sub">(68 tok/s)</span></span></td><td class="num ts"><strong>2.35 ms <span class="sub">(427 tok/s)</span></strong></td><td class="num"><strong>6.2x</strong></td><td class="num ref split"><span>9.81 ms <span class="sub">(102 tok/s)</span></span></td><td class="num ts"><strong>1.98 ms <span class="sub">(505 tok/s)</span></strong></td><td class="num"><strong>5.0x</strong></td></tr><tr><td><strong>Flora-Rewarder (27B)</strong> — TTFT (<code>B=1</code>)</td><td class="num ref">75.8 ms</td><td class="num ts"><strong>43.8 ms</strong></td><td class="num"><strong>1.7x</strong></td><td class="num ref split">54.4 ms</td><td class="num ts"><strong>33.3 ms</strong></td><td class="num"><strong>1.6x</strong></td></tr><tr><td><strong>Flora-Rewarder (27B)</strong> — Decode TPOT (<code>B=1</code>)</td><td class="num ref"><span>15.51 ms <span class="sub">(64 tok/s)</span></span></td><td class="num ts"><strong>1.93 ms <span class="sub">(518 tok/s)</span></strong></td><td class="num best"><strong>8.0x</strong></td><td class="num ref split"><span>10.09 ms <span class="sub">(99 tok/s)</span></span></td><td class="num ts"><strong>1.67 ms <span class="sub">(599 tok/s)</span></strong></td><td class="num best"><strong>6.1x</strong></td></tr><tr><td><strong>Full 3-Model Pipeline</strong> — Peak Throughput (<code>B=32–64</code>)</td><td class="num ref"><span>~115 ep/min <span class="sub">(~6,900/hr)</span></span></td><td class="num ts"><strong>457.8 ep/min <span class="sub">(~27,500/hr)</span></strong></td><td class="num"><strong>4.0x</strong></td><td class="num ref split"><span>~86 ep/min <span class="sub">(~5,160/hr)</span></span></td><td class="num ts"><strong>359.9 ep/min <span class="sub">(~21,600/hr)</span></strong></td><td class="num"><strong>4.2x</strong></td></tr></tbody></table></div>
 
 On single-stream decode of the 27B models (`Captioner` and `Rewarder`), B300 delivers slightly lower per-token latency (`1.98 ms` and `1.67 ms`), while MI355X leads on `TempSeg (9B)` (`0.92 ms` vs. `1.00 ms`) and reaches higher end-to-end full-pipeline throughput (**457.8 episodes/min** vs. **359.9 episodes/min**) on a single 288 GB GPU. At a single-episode concurrency of 1, an entire video episode completes end-to-end segmentation, captioning, and reward scoring in **0.51 s** on MI355X and **0.45 s** on B300.
 
@@ -81,17 +73,7 @@ In robot learning, throughput means nothing if the labels degrade: noisy action 
 
 We evaluated `Flora-Rewarder-27B` across **100 human-verified robot manipulation trajectories** spanning discrete progress scores `1` through `5`, measuring error against ground-truth human labels (`MAE × 100`, lower is better), rank correlation (`Spearman ρ`), accuracy, and direct prediction agreement against `BF16`:
 
-| GPU & Configuration (100 Test Episodes) | Expected `MAE × 100` ↓ | Discrete `MAE × 100` ↓ | Exact Match ↑ | Within-1 Acc ↑ | Spearman `ρ` ↑ | Direct Agreement vs. `BF16` |
-|---|--:|--:|--:|--:|--:|--:|
-| ***AMD MI355X*** | | | | | | |
-| AMD MI355X — `BF16` Reference (Logprobs) | 44.21 | 44.00 | 71.0% | 89.0% | 0.8388 | 100% (Ref) |
-| **AMD MI355X — TensorScale** (Logprobs) | **43.81** | **44.00** | **71.0%** | **89.0%** | **0.8390** | **95.0% Exact / 99.0% Within-1** |
-| **AMD MI355X — TensorScale** (With Rationale) | 44.89 | **43.00** | **71.0%** | **89.0%** | 0.8372 | **90.0% Exact / 98.0% Within-1** |
-| ***NVIDIA B300*** | | | | | | |
-| NVIDIA B300 — `BF16` Reference (Logprobs) | 43.74 | 49.00 | 64.0% | 91.0% | 0.8558 | 100% (Ref) |
-| **NVIDIA B300 — TensorScale** (Logprobs) | **42.89** | **42.00** | **68.0%** | **94.0%** | 0.8471 | **93.0% Exact / 98.0% Within-1** |
-| NVIDIA B300 — `BF16` Reference (With Rationale) | 39.00 | 39.00 | 68.0% | 95.0% | 0.8632 | 100% (Ref) |
-| **NVIDIA B300 — TensorScale** (With Rationale) | **38.00** | **38.00** | **71.0%** | 93.0% | 0.8571 | **89.0% Exact / 98.0% Within-1** |
+<div class="table-scroll" markdown="0"><table class="data-table"><thead><tr><th>GPU &amp; Configuration (100 Test Episodes)</th><th class="right">Expected <span class="nw"><code>MAE × 100</code> ↓</span></th><th class="right">Discrete <span class="nw"><code>MAE × 100</code> ↓</span></th><th class="right">Exact <span class="nw">Match ↑</span></th><th class="right"><span class="nw">Within-1</span> <span class="nw">Acc ↑</span></th><th class="right">Spearman <span class="nw"><code>ρ</code> ↑</span></th><th class="right">Direct Agreement vs. <code>BF16</code></th></tr></thead><tbody><tr class="gpu"><th colspan="7">AMD MI355X</th></tr><tr class="ref"><td><strong>AMD MI355X — <code>BF16</code> Reference</strong> (Logprobs)</td><td class="num">44.21</td><td class="num">44.00</td><td class="num best">71.0%</td><td class="num">89.0%</td><td class="num">0.8388</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>AMD MI355X — TensorScale</strong> (Logprobs)</td><td class="num"><strong>43.81</strong></td><td class="num"><strong>44.00</strong></td><td class="num best"><strong>71.0%</strong></td><td class="num"><strong>89.0%</strong></td><td class="num"><strong>0.8390</strong></td><td class="num"><strong>95.0% Exact / 99.0% Within-1</strong></td></tr><tr class="ts"><td><strong>AMD MI355X — TensorScale</strong> (With Rationale)</td><td class="num">44.89</td><td class="num"><strong>43.00</strong></td><td class="num best"><strong>71.0%</strong></td><td class="num"><strong>89.0%</strong></td><td class="num">0.8372</td><td class="num"><strong>90.0% Exact / 98.0% Within-1</strong></td></tr><tr class="gpu"><th colspan="7">NVIDIA B300</th></tr><tr class="ref"><td><strong>NVIDIA B300 — <code>BF16</code> Reference</strong> (Logprobs)</td><td class="num">43.74</td><td class="num">49.00</td><td class="num">64.0%</td><td class="num">91.0%</td><td class="num">0.8558</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>NVIDIA B300 — TensorScale</strong> (Logprobs)</td><td class="num"><strong>42.89</strong></td><td class="num"><strong>42.00</strong></td><td class="num"><strong>68.0%</strong></td><td class="num"><strong>94.0%</strong></td><td class="num">0.8471</td><td class="num"><strong>93.0% Exact / 98.0% Within-1</strong></td></tr><tr class="ref"><td><strong>NVIDIA B300 — <code>BF16</code> Reference</strong> (With Rationale)</td><td class="num">39.00</td><td class="num">39.00</td><td class="num">68.0%</td><td class="num best">95.0%</td><td class="num best">0.8632</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>NVIDIA B300 — TensorScale</strong> (With Rationale)</td><td class="num best"><strong>38.00</strong></td><td class="num best"><strong>38.00</strong></td><td class="num best"><strong>71.0%</strong></td><td class="num">93.0%</td><td class="num">0.8571</td><td class="num"><strong>89.0% Exact / 98.0% Within-1</strong></td></tr></tbody></table></div>
 
 Key takeaways on reward quality:
 
@@ -103,18 +85,7 @@ Key takeaways on reward quality:
 
 We also evaluated multi-minute untrimmed manipulation episodes on **WGO-Bench**, testing sliding-window temporal boundary detection (`Flora-TempSeg-9B`) and atomic subtask captioning (`Flora-Captioner-27B` across **261 gold action intervals**):
 
-| Stage & Configuration | Gold `mIoU` ↑ | Gold `F1@0.3` ↑ | Gold `F1@0.5` ↑ | Caption `ROUGE-L` ↑ | Caption `Token F1` ↑ | Parity vs. `BF16` |
-|---|--:|--:|--:|--:|--:|--:|
-| ***AMD MI355X*** | | | | | | |
-| MI355X `TempSeg (9B)` — `BF16` Reference (25 episodes) | 55.88% | 66.28% | 55.70% | — | — | 100% (Ref) |
-| **MI355X `TempSeg (9B)` — TensorScale** | **56.90%** | **67.91%** | **57.31%** | — | — | **90.1% `F1@0.5` parity** |
-| MI355X `Captioner (27B)` — `BF16` Reference (261 segments) | — | — | — | 26.67% | 29.05% | 100% (Ref) |
-| **MI355X `Captioner (27B)` — TensorScale** | — | — | — | **27.06%** | **29.45%** | **95.8% `ROUGE-L` parity** |
-| ***NVIDIA B300*** | | | | | | |
-| B300 `TempSeg (9B)` — `BF16` Reference (12 episodes) | 55.81% | 65.18% | 54.39% | — | — | 100% (Ref) |
-| **B300 `TempSeg (9B)` — TensorScale** | **56.32%** | **67.04%** | **56.75%** | — | — | **92.8% `F1@0.5` parity** |
-| B300 `Captioner (27B)` — `BF16` Reference (261 segments) | — | — | — | 26.80% | 29.27% | 100% (Ref) |
-| **B300 `Captioner (27B)` — TensorScale** | — | — | — | **26.69%** | **29.16%** | **95.6% `ROUGE-L` parity** |
+<div class="table-scroll" markdown="0"><table class="data-table"><thead><tr><th>Stage &amp; Configuration</th><th class="right">Gold <span class="nw"><code>mIoU</code> ↑</span></th><th class="right">Gold <span class="nw"><code>F1@0.3</code> ↑</span></th><th class="right">Gold <span class="nw"><code>F1@0.5</code> ↑</span></th><th class="right">Caption <span class="nw"><code>ROUGE-L</code> ↑</span></th><th class="right">Caption <span class="nw"><code>Token F1</code> ↑</span></th><th class="right">Parity vs. <code>BF16</code></th></tr></thead><tbody><tr class="gpu"><th colspan="7">AMD MI355X</th></tr><tr class="ref"><td><strong>MI355X <code>TempSeg (9B)</code> — <code>BF16</code> Reference</strong> (25 episodes)</td><td class="num">55.88%</td><td class="num">66.28%</td><td class="num">55.70%</td><td class="num">—</td><td class="num">—</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>MI355X <code>TempSeg (9B)</code> — TensorScale</strong></td><td class="num best"><strong>56.90%</strong></td><td class="num best"><strong>67.91%</strong></td><td class="num best"><strong>57.31%</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>90.1% <code>F1@0.5</code> parity</strong></td></tr><tr class="ref"><td><strong>MI355X <code>Captioner (27B)</code> — <code>BF16</code> Reference</strong> (261 segments)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">26.67%</td><td class="num">29.05%</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>MI355X <code>Captioner (27B)</code> — TensorScale</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num best"><strong>27.06%</strong></td><td class="num best"><strong>29.45%</strong></td><td class="num"><strong>95.8% <code>ROUGE-L</code> parity</strong></td></tr><tr class="gpu"><th colspan="7">NVIDIA B300</th></tr><tr class="ref"><td><strong>B300 <code>TempSeg (9B)</code> — <code>BF16</code> Reference</strong> (12 episodes)</td><td class="num">55.81%</td><td class="num">65.18%</td><td class="num">54.39%</td><td class="num">—</td><td class="num">—</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>B300 <code>TempSeg (9B)</code> — TensorScale</strong></td><td class="num"><strong>56.32%</strong></td><td class="num"><strong>67.04%</strong></td><td class="num"><strong>56.75%</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>92.8% <code>F1@0.5</code> parity</strong></td></tr><tr class="ref"><td><strong>B300 <code>Captioner (27B)</code> — <code>BF16</code> Reference</strong> (261 segments)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">26.80%</td><td class="num">29.27%</td><td class="num best">100% (Ref)</td></tr><tr class="ts"><td><strong>B300 <code>Captioner (27B)</code> — TensorScale</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>26.69%</strong></td><td class="num"><strong>29.16%</strong></td><td class="num"><strong>95.6% <code>ROUGE-L</code> parity</strong></td></tr></tbody></table></div>
 
 Across both GPUs, temporal boundary accuracy (`mIoU` and `F1@0.5`) slightly exceeds the `BF16` baseline (`56.90%` vs. `55.88%` `mIoU` on MI355X; `56.32%` vs. `55.81%` on B300), and `Captioner-27B` holds **95.6%–95.8% `ROUGE-L` parity** with `BF16` across all 261 subtask segments—confirming that the 3.6x–8.0x decode speedups come with **no drop in annotation quality**.
 
@@ -125,3 +96,37 @@ Flora was created by NVIDIA and is released under the [Apache License 2.0](https
 ## What's next
 
 If you're labeling robot footage or running other video understanding workloads at scale, we can benchmark your models on TensorScale's engine and show you the speedup on your own data. [Tell us about your workload](https://tensorscale.io/#contact) and we'll set up a benchmark.
+
+<style>
+.post-container .table-scroll { margin: 30px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-color); border-radius: 8px; }
+.post-container .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.post-container .data-table th,
+.post-container .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; text-align: left; }
+.post-container .data-table tbody tr:last-child td { border-bottom: 0; }
+.post-container .data-table thead th { background: var(--bg-secondary); color: var(--text-secondary); font-size: 12px; font-weight: 600; vertical-align: bottom; border-bottom: 2px solid var(--border-color); }
+.post-container .data-table code { font-size: 90%; padding: 0; color: inherit; background: none; white-space: nowrap; }
+.post-container .data-table .nw,
+.post-container .data-table td.num { white-space: nowrap; }
+.post-container .data-table th.right,
+.post-container .data-table td.num { text-align: right; }
+.post-container .data-table th:first-child,
+.post-container .data-table td:first-child { min-width: 13rem; position: sticky; left: 0; z-index: 1; background: var(--bg-primary); }
+.post-container .data-table thead th:first-child { background: var(--bg-secondary); }
+.post-container .data-table .sub { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
+.post-container .data-table .split { border-left: 1px solid var(--border-color); }
+.post-container .data-table tr.gpu th { position: static; padding: 14px 12px 6px; background: transparent; color: var(--brand-primary); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.post-container .data-table tr.ref td,
+.post-container .data-table td.ref { color: var(--text-secondary); }
+.post-container .data-table tr.ts td,
+.post-container .data-table td.ts { background: color-mix(in srgb, var(--brand-primary) 7%, var(--bg-primary)); }
+.post-container .data-table td.best,
+.post-container .data-table td.best strong { color: var(--brand-primary); font-weight: 700; }
+.post-container .data-table tbody tr:hover td { background: color-mix(in srgb, var(--brand-primary) 12%, var(--bg-primary)); }
+@media (max-width: 600px) {
+  .post-container .data-table th:first-child,
+  .post-container .data-table td:first-child { min-width: 9.5rem; }
+}
+@media (min-width: 1200px) {
+  .post-container .table-scroll { width: min(1100px, calc(100vw - 80px)); position: relative; left: 50%; transform: translateX(-50%); }
+}
+</style>
