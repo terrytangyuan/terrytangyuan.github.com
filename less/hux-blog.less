@@ -148,6 +148,11 @@ pre code{
 	white-space: pre;	// save it but no-wrap;
 	word-wrap: normal;	// no-wrap
 }
+// neutral inline code instead of bootstrap's red; dark theme overrides below
+:not(pre) > code{
+	color: var(--text-primary);
+	background-color: rgba(175, 184, 193, 0.2);
+}
 
 
 // In the post.
