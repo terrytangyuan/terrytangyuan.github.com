@@ -19,6 +19,7 @@ plugins:
   - jekyll-readme-index
   - jekyll-titles-from-headings
   - jekyll-github-metadata
+  - jekyll-redirect-from
 
 # Security settings
 strict_front_matter: true

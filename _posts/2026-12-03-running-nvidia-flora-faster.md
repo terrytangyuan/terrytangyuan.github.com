@@ -5,6 +5,8 @@ subtitle:   ""
 description: "We benchmarked NVIDIA Flora on a single NVIDIA Blackwell Ultra GPU."
 date:       2026-12-03
 author:     "Yuan Tang"
+redirect_from:
+    - /2026/12/03/running-nvidia-flora-up-to-8x-faster-on-amd-mi355x-and-nvidia-b300/
 tags:
     - Artificial Intelligence
     - Machine Learning
