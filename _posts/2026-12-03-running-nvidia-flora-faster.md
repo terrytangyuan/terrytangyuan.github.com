@@ -30,7 +30,7 @@ tags:
 
 ## What Flora is
 
-Flora is NVIDIA's set of vision-language models for labeling robot video. It runs three models on each episode, meaning one recorded robot task:
+Flora is an open research model suite from NVIDIA's GEAR robotics research lab. It's a set of vision-language models for labeling robot video, released for robotics research. It runs three models on each episode, meaning one recorded robot task:
 
 * **[Flora-TempSeg](https://huggingface.co/nvidia/Flora-TempSeg) (9B)** marks where each action starts and ends.
 * **[Flora-Captioner](https://huggingface.co/nvidia/Flora-Captioner) (27B)** describes each action segment.
@@ -104,7 +104,7 @@ Across both stages on NVIDIA Blackwell Ultra, TensorScale tracks the `BF16` refe
 
 ## About Flora and its license
 
-Flora was created by NVIDIA and is released under the [Apache License 2.0](https://github.com/NVlabs/Flora/blob/main/LICENSE). Thanks to the NVIDIA team for releasing it.
+Flora was created by NVIDIA and is released under the [Apache License 2.0](https://github.com/NVlabs/Flora/blob/main/LICENSE). Thanks to the NVIDIA team for releasing Flora to the robotics community, and for working with us on this post.
 
 ## What's next
 
